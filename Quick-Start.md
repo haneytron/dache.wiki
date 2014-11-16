@@ -18,7 +18,7 @@ There are 2 parts to using Dache, setting up a server and connecting to it with 
 3. Search for Dache, select Dache Client and click the install button.  Read through the license agreement and select "I Accept" if you still want to use it.
 4. In the Web.Config at the root of your project, add the following sections.  This assumes you used the default settings when installing your dache windows service host.
 
-    ```
+    ```xml
     <configuration>
       <configSections>
         <section name="cacheClientSettings" type="Dache.Client.Configuration.CacheClientConfigurationSection, Dache.Client"/>
@@ -32,7 +32,7 @@ There are 2 parts to using Dache, setting up a server and connecting to it with 
     ```
 5. Create a controller named DacheController that looks like this.
 
-    ```
+    ```c#
     public class DacheController : Controller
     {
         private CacheClient dache = new CacheClient();
