@@ -4,7 +4,7 @@ There are 2 parts to using Dache, setting up a server and connecting to it with 
 1. Download the source for this project and open it in Visual Studio.
 2. Compile the solution (preferably in release mode).
 3. In the project explorer, right click on the Dache.CacheHostService project and click "Open Folder in File Explorer".
-3. Navigate to your \Dache.CacheHostService\bin\Release (or \bin\Debug if you compiled in debug mode).
+3. Navigate to your `\Dache.CacheHostService\bin\Release` (or `...\Debug` if you compiled in debug mode).
 4. Right click the "install.bat" file and choose "Run as Administrator".
 5. Stick with all the default options.
 6. Open up local services on your machine (press the windows key and type Local Services).
