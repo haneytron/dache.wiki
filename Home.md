@@ -1,5 +1,3 @@
-# Welcome to the Dache wiki!
-
 ## [Quick Start](Quick-Start)
 For people who are totally new to Dache and just want to see it in action.
 
