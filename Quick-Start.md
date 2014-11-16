@@ -1,5 +1,3 @@
-# Dache Quick Start
-
 There are 2 parts to using Dache, setting up a server and connecting to it with a client.
 
 ## Getting Dache server up and running
