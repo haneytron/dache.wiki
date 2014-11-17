@@ -26,7 +26,11 @@ Storing values with Dache is done by calling the `ICacheClient.AddOrUpdate` meth
 The Dache protocol requires that objects be transferred as base 64 encoded bytes.  By default Dache uses the `BinaryFormatter` class to accomplish this, which requires that your cachable objects are marked as serializable.  The easiest way to mark a class as serializable is to simply add the `[SerializationAttribute]` to the class.
 
 #### Interning values
-throw NotImplementedException();
+Interning is the process by which you only store a single value one time and point multiple keys at it.  This can be very useful if you have a few values that get generated over and over but need to reference them through different cache keys.  
+
+A brief blog post on the benefits and pitfalls of interning values can be found [here](http://blogs.msdn.com/b/ericlippert/archive/2009/09/28/string-interning-and-string-empty.aspx).  In short, interning values can save a lot of time and space if you are sure there are going to be repeated values.  If there are not going to be repeated values, it's just a waste of time and space.
+
+In Dache, interning can be turned on for individual keys by specifying the `isInterned` argument for the `ICacheClient.AddOrUpdate` functions at storage time.
 
 ### Retrieving values
 throw NotImplementedException();
