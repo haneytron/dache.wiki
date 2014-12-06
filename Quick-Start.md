@@ -2,7 +2,14 @@ Getting started quickly involves standing up the Dache Client and a Dache Host f
 
 ## Client
 
-The Dache Client is a single DLL which you include in any application which you would like to use Dache with. Include it via [NuGet](http://www.nuget.org/packages/Dache.Client). Your `web.config` or `app.config` will be automatically modified to install the default Dache client configuration:
+The Dache Client is a single DLL which you reference in any application which you would like to use Dache with. You have 2 options for installing the Dache Client:
+
+- Install the [Dache.Client NuGet package](http://www.nuget.org/packages/Dache.Client)
+- Reference `Dache.Client.dll` manually from the [latest release download](http://www.dache.io/download)
+
+### NuGet Client
+
+Install the Dache Client via [NuGet](http://www.nuget.org/packages/Dache.CacheHost). Your `web.config` or `app.config` will be automatically modified to include the default Dache client configuration:
 
 ```xml
 <configuration>
@@ -18,11 +25,36 @@ The Dache Client is a single DLL which you include in any application which you 
 </configuration>
 ```
 
-A file called `CacheProvider.cs` will also be installed at the root of your project. It is a working example of using the Dache client and is intended for experimentation and getting a quick-start with Dache. You can build on top of this implementation or discard it completely. The purpose of it is to show you how to use the Dache client in your code.
+Next, instantiate the `CacheClient`:
 
-**NOTE:** if you prefer to derive your settings from code rather than configuration, use the `new CacheClient(CacheClientConfigurationSection configuration)` constructor, passing in a `CacheClientConfigurationSection` which you've configured in code.
+```csharp
+// Using the settings from app.config or web.config
+var cacheClient = new Dache.Client.CacheClient();
+```
+
+or
+
+```csharp
+// Using programmatically created settings
+var settings = new CacheClientConfigurationSettings { ... };
+var cacheClient = new Dache.Client.CacheClient(settings);
+```
+
+A file called `CacheProvider.cs` will also be installed at the root of your project. It is a working example of using the `CacheClient` and is intended for experimentation and getting a quick-start with Dache. You can build on top of this implementation or discard it completely. The purpose of it is to show you how to use the Dache client in your code.
+
+### Manual DLL Reference
+
+To install and the Dache Client manually, first download the binaries from http://www.dache.io/download and then copy the files located in the `Client` folder to your solution's folder structure. Then, add a reference to `Dache.Client.dll` to your project.
+
+Next, instantiate the `CacheClient` as demonstrated above. You'll also need to include the configuration above in your `app.config` or `web.config` file.
+
+### Client Notes And Next Steps
+
+`CacheClient` is intended to be used as a singleton. **Do not create a new `CacheClient` per request.**
 
 **IMPORTANT:** all clients should be configured with the same list of servers. The list of servers does not have to be in the same order, but each client's list should contain the same servers.
+
+To learn more about using Dache, check out the other pages of this wiki.
 
 ## Host
 
@@ -30,7 +62,7 @@ The host is the actual process that does the caching work. You have 3 options fo
 
 - Run the **quick and easy console host** provided in the [latest release download](http://www.dache.io/download)
 - Install the **Windows service** provided in the [latest release download](http://www.dache.io/download)
-- Host Dache **in your own process** by including the [Dache.CacheHost NuGet package](http://www.nuget.org/packages/Dache.CacheHost)
+- Host Dache **in your own process** by installing the [Dache.CacheHost NuGet package](http://www.nuget.org/packages/Dache.CacheHost)
 
 ### Quick And Easy Console Host
 
@@ -46,7 +78,7 @@ To uninstall Dache, run `CacheHost/uninstall.bat`.
 
 ### Host In Your Own Process
 
-To host it in your own process, Include it via [NuGet](http://www.nuget.org/packages/Dache.CacheHost). Your `web.config` or `app.config` will be automatically modified to install the default Dache host configuration:
+To host Dache in your own process, install the Dache Host via [NuGet](http://www.nuget.org/packages/Dache.CacheHost). Your `web.config` or `app.config` will be automatically modified to include the default Dache host configuration:
 
 ```xml
 <configuration>
@@ -61,10 +93,19 @@ To host it in your own process, Include it via [NuGet](http://www.nuget.org/pack
 
 Next, instantiate the `CacheHostEngine`:
 
-    new Dache.CacheHost.CacheHostEngine(CacheHostConfigurationSection configuration)
+```csharp
+// Using the settings from app.config or web.config
+var cacheHost = new Dache.CacheHost.CacheHostEngine(CacheHostConfigurationSection.Settings);
+```
 
-Pass `CacheHostConfigurationSection.Settings` to use the settings from your `app.config` or `web.config`, or a `new CacheHostConfigurationSection()` which you have manually configured to supply the settings programmatically.
+or
 
-## Next Steps
+```csharp
+// Using programmatically created settings
+var settings = new CacheHostConfigurationSettings { ... };
+var cacheHost = new Dache.CacheHost.CacheHostEngine(settings);
+```
 
-To learn more about Dache, check out the other pages of this wiki.
+### Host Notes And Next Steps
+
+To learn more about using Dache, check out the other pages of this wiki.
