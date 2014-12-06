@@ -1,65 +1,52 @@
-There are 2 parts to using Dache, setting up a server and connecting to it with a client.
+Getting started quickly involves standing up the Dache Client and a Dache Host for the client to communicate with.
 
-## Getting Dache server up and running
-1. Download the source for this project and open it in Visual Studio.
-2. Compile the solution (preferably in release mode).
-3. In the project explorer, right click on the Dache.CacheHostService project and click "Open Folder in File Explorer".
-3. Navigate to your `\Dache.CacheHostService\bin\Release` (or `...\Debug` if you compiled in debug mode).
-4. Right click the "install.bat" file and choose "Run as Administrator".
-5. Stick with all the default options.
-6. Open up local services on your machine (press the windows key and type Local Services).
-7. Find the Dache Cache Host service and press the start button.
+Client
+--------
 
-## Using Dache in an asp.net application
-1. In Visual Studio, create a new asp.net mvc project.
-2. Right click the project in the solution explorer and click "Manage NuGet Packages..."
-3. Search for Dache, select Dache Client and click the install button.  Read through the license agreement and select "I Accept" if you still want to use it.
-4. In the Web.Config at the root of your project, add the following sections.  This assumes you used the default settings when installing your dache windows service host.
+The Dache Client is a single DLL which you include in any application which you would like to use Dache with. Include it via [NuGet](http://www.nuget.org/packages/Dache.Client). Your `web.config` or `app.config` will be automatically modified to install the default Dache client configuration:
 
-    ```xml
-    <configuration>
-      <configSections>
-        <section name="cacheClientSettings" type="Dache.Client.Configuration.CacheClientConfigurationSection, Dache.Client"/>
-      </configSections>
-      <cacheClientSettings hostReconnectIntervalSeconds="10" hostRedundancyLayers="0">
-        <cacheHosts>
-          <add address="localhost" port="33333" />
-        </cacheHosts>
-      </cacheClientSettings>
-    </configuration>
-    ```
-5. Create a controller named DacheController that looks like this.
+```xml
+<configuration>
+  <configSections>
+    <section name="cacheClientSettings"
+      type="Dache.Client.Configuration.CacheClientConfigurationSection, Dache.Client"/>
+  </configSections>
+  <cacheClientSettings>
+    <cacheHosts>
+      <add address="localhost" port="33333" />
+    </cacheHosts>
+  </cacheClientSettings>
+</configuration>
+```
 
-    ```c#
-    public class DacheController : Controller
-    {
-        private CacheClient dache = new CacheClient();
+A file called `CacheProvider.cs` will also be installed at the root of your project. It is a working example of using the Dache client and is intended for experimentation and getting a quick-start with Dache. You can build on top of this implementation or discard it completely. The purpose of it is to show you how to use the Dache client in your code.
 
-        public ActionResult Store(string key, string value)
-        {
-            dache.AddOrUpdate(key, value);
-            return RedirectToAction("Retrieve", new { key });
-        }
+**NOTE: if you prefer to derive your settings from code rather than configuration, use the `new CacheClient(CacheClientConfigurationSection configuration)` constructor, passing in a `CacheClientConfigurationSection` which you've configured in code.**
 
-        public ActionResult Retrieve(string key)
-        {
-            var value = dache.Get<string>(new[] { key }).First();
-            return Content(value);
-        }
+**NOTE: all clients should be configured with the same list of servers. The list of servers does not have to be in the same order, but each client's list should contain the same servers.**
 
-        public ActionResult Keys()
-        {
-            var keys = dache.GetCacheKeys();
-            var result = new StringBuilder();
-            foreach (var key in keys)
-            {
-                result.AppendFormat("<a href=\"/dache/retrieve?key={0}\">{0}</a><br/>", key);
-            }
-            return Content(result.ToString());
-        }
-    }
-    ```
-6. Use the following routes to store and retrieve data from Dache.
-    * `/dache/store?key=yourKey&value=yourValue`  This route will store and the value under the following key and then redirect you to the retrieval page.
-    * `/dache/retrieve?key=yourKey`  This route will load the value from your Dache server and return the value to the browser.
-    * `/dache/keys`  This route will load all of the keys you have stored and link each one to it's retrieval page.
+Host
+--------
+
+The host is the actual process that does the caching work. You have 2 options for hosting Dache. You can either use the Windows service provided in the download (see: http://www.dache.io/download), or you can include the Dache host [NuGet](http://www.nuget.org/packages/Dache.CacheHost) package and host it in your own process (such as an Azure worker role). The choice is yours!
+
+To host it in your own process, Include it via [NuGet](http://www.nuget.org/packages/Dache.CacheHost). Your `web.config` or `app.config` will be automatically modified to install the default Dache host configuration:
+
+```xml
+<configuration>
+  <configSections>
+    <section name="cacheHostSettings"
+      type="Dache.CacheHost.Configuration.CacheHostConfigurationSection, Dache.CacheHost"
+      allowExeDefinition="MachineToApplication" />
+  </configSections>
+  <cacheHostSettings port="33333" />
+</configuration>
+```
+
+Next, instantiate a `new Dache.CacheHost.CacheHostEngine(CacheHostConfigurationSection configuration)`, passing in either `CacheHostConfigurationSection.Settings` to use the settings from your `app.config` or `web.config`, or a `new CacheHostConfigurationSection()` which you have manually configured to supply the settings via code.
+
+To install and use the provided Windows service, first download the binaries from http://www.dache.io/download and then run `CacheHost/install.bat`. You will be offered custom installation settings, including the ability to rename the service if you want to install multiple Dache hosts on a single server under unique names.
+
+After successful installation, you can run the service from Windows Services.
+
+To uninstall Dache, run `CacheHost/uninstall.bat`.
