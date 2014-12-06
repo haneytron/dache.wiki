@@ -1,7 +1,6 @@
 Getting started quickly involves standing up the Dache Client and a Dache Host for the client to communicate with.
 
-Client
---------
+## Client
 
 The Dache Client is a single DLL which you include in any application which you would like to use Dache with. Include it via [NuGet](http://www.nuget.org/packages/Dache.Client). Your `web.config` or `app.config` will be automatically modified to install the default Dache client configuration:
 
@@ -25,10 +24,11 @@ A file called `CacheProvider.cs` will also be installed at the root of your proj
 
 **IMPORTANT:** all clients should be configured with the same list of servers. The list of servers does not have to be in the same order, but each client's list should contain the same servers.
 
-Host
---------
+## Host
 
 The host is the actual process that does the caching work. You have 2 options for hosting Dache. You can either use the Windows service provided in the [download](http://www.dache.io/download), or you can include the Dache host [NuGet](http://www.nuget.org/packages/Dache.CacheHost) package and host it in your own process (such as an Azure worker role). The choice is yours!
+
+### Host In Your Process
 
 To host it in your own process, Include it via [NuGet](http://www.nuget.org/packages/Dache.CacheHost). Your `web.config` or `app.config` will be automatically modified to install the default Dache host configuration:
 
@@ -44,6 +44,8 @@ To host it in your own process, Include it via [NuGet](http://www.nuget.org/pack
 ```
 
 Next, instantiate a `new Dache.CacheHost.CacheHostEngine(CacheHostConfigurationSection configuration)`, passing in either `CacheHostConfigurationSection.Settings` to use the settings from your `app.config` or `web.config`, or a `new CacheHostConfigurationSection()` which you have manually configured to supply the settings via code.
+
+### Windows Service
 
 To install and use the provided Windows service, first download the binaries from http://www.dache.io/download and then run `CacheHost/install.bat`. You will be offered custom installation settings, including the ability to rename the service if you want to install multiple Dache hosts on a single server under unique names.
 
