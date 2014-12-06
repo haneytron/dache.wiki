@@ -59,4 +59,12 @@ To host it in your own process, Include it via [NuGet](http://www.nuget.org/pack
 </configuration>
 ```
 
-Next, instantiate a `new Dache.CacheHost.CacheHostEngine(CacheHostConfigurationSection configuration)`, passing in either `CacheHostConfigurationSection.Settings` to use the settings from your `app.config` or `web.config`, or a `new CacheHostConfigurationSection()` which you have manually configured to supply the settings via code.
+Next, instantiate the `CacheHostEngine`:
+
+    new Dache.CacheHost.CacheHostEngine(CacheHostConfigurationSection configuration)
+
+Pass `CacheHostConfigurationSection.Settings` to use the settings from your `app.config` or `web.config`, or a `new CacheHostConfigurationSection()` which you have manually configured to supply the settings programmatically.
+
+## Next Steps
+
+To learn more about Dache, check out the other pages of this wiki.
