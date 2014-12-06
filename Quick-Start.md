@@ -44,7 +44,7 @@ After successful installation, you can run the service from Windows Services.
 
 To uninstall Dache, run `CacheHost/uninstall.bat`.
 
-### Host In Your Process
+### Host In Your Own Process
 
 To host it in your own process, Include it via [NuGet](http://www.nuget.org/packages/Dache.CacheHost). Your `web.config` or `app.config` will be automatically modified to install the default Dache host configuration:
 
