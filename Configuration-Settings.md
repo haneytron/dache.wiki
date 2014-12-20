@@ -2,7 +2,7 @@ You can customize the client and host by using settings. Settings can be configu
 
 ## Client
 
-Here's an example configuration that documents all settings.
+Here's an example XML configuration file that documents all settings.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -98,4 +98,50 @@ protected void Application_Start()
 
 ## Host
 
-`throw new NotImplementedException();`
+Here's an example XML configuration file that documents all settings:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An EXAMPLE Application Configuration that demonstrates how to use and configure Dache Host -->
+<configuration>
+    <!-- Dache Host Config Section -->
+    <configSections>
+        <section name="cacheHostSettings"
+                 type="Dache.CacheHostService.Configuration.CacheHostConfigurationSection, Dache.CacheHostService"
+                 allowExeDefinition="MachineToApplication" />
+    </configSections>
+    <!-- Cache Host Settings
+         port:
+             The cache host port. The default is 33333. Valid range is 
+             greater than 0.
+         maximumConnections:
+             The maximum connections. The default is 20. Valid range is
+             greater than 0.
+         messageBufferSize:
+             The message buffer size. The default is 1024. Valid range is 
+             1024 to 4096.
+         communicationTimeoutSeconds:
+             How long to permit a communication attempt before forcefully 
+             closing the connection. The default is 10. Valid range is 
+             greater than or equal to 5.
+         maximumMessageSize:
+             The maximum size of a message permitted. The default is 
+             104857600 (1 MB). Valid range is greater than or equal to 
+             52428800 (512 KB).
+         cacheMemoryLimitPercentage:
+             The cache memory limit, as a percentage of the total system 
+             memory. The default is 80. Valid range is 5 to 90.
+         compressData:
+             Whether or not to compress data via GZip when storing it in 
+             the cache. The default is false. Valid options are true and false.
+             
+    -->
+    <cacheHostSettings port="33333"
+                       maximumConnections="20" 
+                       messageBufferSize="1024"
+                       communicationTimeoutSeconds="10" 
+                       maximumMessageSize="5248800"
+                       cacheMemoryLimitPercentage="80"
+                       compressData="false" />
+</configuration>
+```
