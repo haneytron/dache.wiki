@@ -15,21 +15,26 @@ Here's an example configuration that documents all settings.
     </configSections>
 
     <!-- Cache Client Settings
-         hostReconnectIntervalSeconds: How often to attempt to re-establish the connection to a 
-                                       disconnected cache host, in seconds. The default is 10. 
-                                       Valid range is greater than 5.
-         hostRedundancyLayers:         The host redundancy layers. If greater than 0, this indicates 
-                                       how many servers will hold duplicated data per cache host. In 
-                                       practical terms, setting this to greater than 0 creates high 
-                                       availability. The default is 0. Valid range is 0 to 10.
-         messageBufferSize:            The message buffer size. The default is 1024. Valid range is 
-                                       1024 to 4096.
-         communicationTimeoutSeconds:  How long to permit a communication attempt before forcefully 
-                                       closing the connection. The default is 10. Valid range is 
-                                       greater than or equal to 5.
-         maximumMessageSize:           The maximum size of a message permitted. The default is 
-                                       104857600 (1 MB). Valid range is greater than or equal to 
-                                       52428800 (512 KB).
+         hostReconnectIntervalSeconds:
+             How often to attempt to re-establish the connection to a 
+             disconnected cache host, in seconds. The default is 10. 
+             Valid range is greater than 5.
+         hostRedundancyLayers:
+             The host redundancy layers. If greater than 0, this indicates 
+             how many servers will hold duplicated data per cache host. In 
+             practical terms, setting this to greater than 0 creates high 
+             availability. The default is 0. Valid range is 0 to 10.
+         messageBufferSize:
+             The message buffer size. The default is 1024. Valid range is 
+             1024 to 4096.
+         communicationTimeoutSeconds:
+             How long to permit a communication attempt before forcefully 
+             closing the connection. The default is 10. Valid range is 
+             greater than or equal to 5.
+         maximumMessageSize:
+             The maximum size of a message permitted. The default is 
+             104857600 (1 MB). Valid range is greater than or equal to 
+             52428800 (512 KB).
     -->
     <cacheClientSettings hostReconnectIntervalSeconds="10"
                          hostRedundancyLayers="0"
