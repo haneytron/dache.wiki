@@ -44,7 +44,7 @@ A file called `CacheProvider.cs` will also be installed at the root of your proj
 
 ### Manual DLL Reference
 
-To install and the Dache Client manually, first download the binaries from http://www.dache.io/download and then copy the files located in the `Client` folder to your solution's folder structure. Then, add a reference to `Dache.Client.dll` to your project.
+To install the Dache Client manually, first download the binaries from http://www.dache.io/download and then copy the files located in the `Client` folder to your solution's folder structure. Then, add a reference to `Dache.Client.dll` to your project.
 
 Next, instantiate the `CacheClient` as demonstrated above. You'll also need to include the configuration above in your `app.config` or `web.config` file.
 
