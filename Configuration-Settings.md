@@ -17,8 +17,8 @@ Here's an example XML configuration file that documents all settings.
     <!-- Cache Client Settings
          hostReconnectIntervalSeconds:
              How often to attempt to re-establish the connection to a 
-             disconnected cache host, in seconds. The default is 10. 
-             Valid range is greater than 5.
+             disconnected cache host, in seconds. The default is 5. 
+             Valid range is greater than or equal to 5.
          hostRedundancyLayers:
              The host redundancy layers. If greater than 0, this indicates 
              how many servers will hold duplicated data per cache host. In 
@@ -31,16 +31,16 @@ Here's an example XML configuration file that documents all settings.
              How long to permit a communication attempt before forcefully 
              closing the connection. The default is 10. Valid range is 
              greater than or equal to 5.
-         maximumMessageSize:
-             The maximum size of a message permitted. The default is 
-             104857600 (1 MB). Valid range is greater than or equal to 
-             52428800 (512 KB).
+         maximumMessageSizeKB:
+             The maximum size of a message permitted, in kilobytes. The 
+             default is 1024 (10 MB). Valid range is greater than or 
+             equal to 512.
     -->
-    <cacheClientSettings hostReconnectIntervalSeconds="10"
+    <cacheClientSettings hostReconnectIntervalSeconds="5"
                          hostRedundancyLayers="0"
                          messageBufferSize="1024"
                          communicationTimeoutSeconds="10" 
-                         maximumMessageSize="5248800">
+                         maximumMessageSizeKB="10240">
         <!-- Custom logging is optional, but this is how you'd implement it.
              Your custom type must implement Dache.Client.Logging.ILogger -->
         <customLogger type="My.Custom.Logger, My.Custom" />
@@ -124,10 +124,10 @@ Here's an example XML configuration file that documents all settings:
              How long to permit a communication attempt before forcefully 
              closing the connection. The default is 10. Valid range is 
              greater than or equal to 5.
-         maximumMessageSize:
-             The maximum size of a message permitted. The default is 
-             104857600 (1 MB). Valid range is greater than or equal to 
-             52428800 (512 KB).
+         maximumMessageSizeKB:
+             The maximum size of a message permitted, in kilobytes. The 
+             default is 10240 (10 MB). Valid range is greater than or 
+             equal to 512.
          cacheMemoryLimitPercentage:
              The cache memory limit, as a percentage of the total system 
              memory. The default is 80. Valid range is 5 to 90.
@@ -140,7 +140,7 @@ Here's an example XML configuration file that documents all settings:
                        maximumConnections="20" 
                        messageBufferSize="1024"
                        communicationTimeoutSeconds="10" 
-                       maximumMessageSize="5248800"
+                       maximumMessageSizeKB="10240"
                        cacheMemoryLimitPercentage="80"
                        compressData="false" />
 </configuration>
