@@ -33,7 +33,7 @@ Here's an example XML configuration file that documents all settings.
              greater than or equal to 5.
          maximumMessageSizeKB:
              The maximum size of a message permitted, in kilobytes. The 
-             default is 1024 (10 MB). Valid range is greater than or 
+             default is 10240 (10 MB). Valid range is greater than or 
              equal to 512.
     -->
     <cacheClientSettings hostReconnectIntervalSeconds="5"
