@@ -17,16 +17,16 @@ Here's an example XML configuration file that documents all settings.
     <!-- Cache Client Settings
          hostReconnectIntervalSeconds:
              How often to attempt to re-establish the connection to a 
-             disconnected cache host, in seconds. The default is 5. 
-             Valid range is greater than or equal to 5.
+             disconnected cache host, in seconds. The default is 1. 
+             Valid range is greater than or equal to 1.
          hostRedundancyLayers:
              The host redundancy layers. If greater than 0, this indicates 
              how many servers will hold duplicated data per cache host. In 
              practical terms, setting this to greater than 0 creates high 
              availability. The default is 0. Valid range is 0 to 10.
          messageBufferSize:
-             The message buffer size. The default is 1024. Valid range is 
-             1024 to 4096.
+             The message buffer size. The default is 65536. Valid range is 
+             1024 to 524288.
          communicationTimeoutSeconds:
              How long to permit a communication attempt before forcefully 
              closing the connection. The default is 10. Valid range is 
@@ -36,9 +36,9 @@ Here's an example XML configuration file that documents all settings.
              default is 10240 (10 MB). Valid range is greater than or 
              equal to 512.
     -->
-    <cacheClientSettings hostReconnectIntervalSeconds="5"
+    <cacheClientSettings hostReconnectIntervalSeconds="1"
                          hostRedundancyLayers="0"
-                         messageBufferSize="1024"
+                         messageBufferSize="65536"
                          communicationTimeoutSeconds="10" 
                          maximumMessageSizeKB="10240">
         <!-- Custom logging is optional, but this is how you'd implement it.
@@ -114,12 +114,9 @@ Here's an example XML configuration file that documents all settings:
          port:
              The cache host port. The default is 33333. Valid range is 
              greater than 0.
-         maximumConnections:
-             The maximum connections. The default is 20. Valid range is
-             greater than 0.
          messageBufferSize:
-             The message buffer size. The default is 1024. Valid range is 
-             1024 to 4096.
+             The message buffer size. The default is 65536. Valid range is 
+             1024 to 524288.
          communicationTimeoutSeconds:
              How long to permit a communication attempt before forcefully 
              closing the connection. The default is 10. Valid range is 
@@ -137,8 +134,7 @@ Here's an example XML configuration file that documents all settings:
              
     -->
     <cacheHostSettings port="33333"
-                       maximumConnections="20" 
-                       messageBufferSize="1024"
+                       messageBufferSize="65536"
                        communicationTimeoutSeconds="10" 
                        maximumMessageSizeKB="10240"
                        cacheMemoryLimitPercentage="80"
